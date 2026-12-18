@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Murphy Flow • English Grammar in Use (AI Studio)</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bgBase: '#0B0F14',
+            bgSurface: '#0E131B',
+            accentTeal: '#2DD4BF',
+            accentSky: '#38BDF8',
+            accentAmber: '#F59E0B',
+            accentEmerald: '#10B981',
+            accentRose: '#F43F5E',
+            accentViolet: '#8B5CF6',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #0B0F14;
+      color: #E2E8F0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient fluid radial glows */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(79, 70, 229, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(20, 184, 166, 0.13) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
+        #0B0F14;
+    }
+
+    /* Smoked Glassmorphism Cards */
+    .glass-card {
+      background: rgba(20, 27, 38, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    .glass-card-subtle {
+      background: rgba(15, 21, 31, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+    }
+
+    .glass-violet {
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.14), rgba(20, 27, 38, 0.85));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      border-radius: 22px;
+      box-shadow: 0 12px 32px -10px rgba(139, 92, 246, 0.18);
+    }
+
+    /* Pill Navigation */
+    .nav-pill-container {
+      background: rgba(15, 21, 31, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Smooth transitions */
+    .stage-panel {
+      animation: fadeSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Loading Shimmer */
+    .shimmer {
+      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: shimmerAnim 1.5s infinite;
+    }
+
+    @keyframes shimmerAnim {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Waveform Bars for Shadowing */
+    .wave-bar {
+      width: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(to top, #2DD4BF, #38BDF8);
+      transition: height 0.15s ease;
+      height: 8px;
+    }
+    .waveform-active .wave-bar {
+      animation: wavePulse 0.9s ease-in-out infinite;
+    }
+    .waveform-active .wave-bar:nth-child(2n) { animation-delay: 0.15s; }
+    .waveform-active .wave-bar:nth-child(3n) { animation-delay: 0.3s; }
+    .waveform-active .wave-bar:nth-child(4n) { animation-delay: 0.45s; }
+    .waveform-active .wave-bar:nth-child(5n) { animation-delay: 0.2s; }
+
+    @keyframes wavePulse {
+      0%, 100% { height: 8px; opacity: 0.5; }
+      50% { height: 28px; opacity: 1; }
+    }
+
+    /* Custom Toggle Switch */
+    .toggle-checkbox:checked {
+      right: 0;
+      border-color: #2DD4BF;
+    }
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: rgba(45, 212, 191, 0.35);
+      border-color: rgba(45, 212, 191, 0.6);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0F14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Input focus glow */
+    .input-dark {
+      background: rgba(11, 15, 20, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #F8FAFC;
+      transition: all 0.2s ease;
+    }
+    .input-dark:focus {
+      outline: none;
+      border-color: rgba(45, 212, 191, 0.6);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-500/30 selection:text-teal-200">
+
+  <!-- Fluid Ambient Background -->
+  <div class="ambient-bg"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Header & Floating Pill Navigation -->
+  <header class="sticky top-0 z-40 pt-4 pb-3 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-teal-400/20 to-indigo-500/30 border border-teal-400/30 flex items-center justify-center shadow-lg shadow-teal-500/10">
+            <svg class="w-5 h-5 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-semibold tracking-tight text-white leading-tight">Murphy Flow</h1>
+            <p class="text-[11px] font-mono text-slate-400">Grammar in Use 5th Ed • Gemini AI</p>
+          </div>
+        </div>
+
+        <!-- Mobile Settings Button -->
+        <button onclick="openSettingsModal()" class="md:hidden p-2.5 rounded-full glass-card-subtle text-slate-300 hover:text-white hover:border-white/20 transition" title="Configurações e Backup JSON">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 4-Stage Floating Pill Nav -->
+      <nav class="nav-pill-container rounded-full p-1.5 flex items-center gap-1 overflow-x-auto max-w-full shadow-2xl" aria-label="Etapas de Estudo">
+        <button onclick="switchStage(1)" id="nav-stage-1" class="nav-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap flex items-center gap-1.5">
+          <span class="font-mono text-[11px] opacity-75">1.</span> Diagnóstico
+        </button>
+        <button onclick="switchStage(2)" id="nav-stage-2" class="nav-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap flex items-center gap-1.5">
+          <span class="font-mono text-[11px] opacity-75">2.</span> Lição Ativa
+        </button>
+        <button onclick="switchStage(3)" id="nav-stage-3" class="nav-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap flex items-center gap-1.5">
+          <span class="font-mono text-[11px] opacity-75">3.</span> Output Lab
+        </button>
+        <button onclick="switchStage(4)" id="nav-stage-4" class="nav-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap flex items-center gap-1.5">
+          <span class="font-mono text-[11px] opacity-75">4.</span> Revisão & SRS
+          <span id="nav-srs-badge" class="ml-1 px-1.5 py-0.5 text-[10px] font-mono rounded-full bg-teal-500/20 text-teal-300">0</span>
+        </button>
+      </nav>
+
+      <!-- Desktop Settings Button -->
+      <button onclick="openSettingsModal()" class="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-full glass-card-subtle text-xs font-medium text-slate-300 hover:text-white hover:border-white/20 transition" title="Configurações e Backup JSON">
+        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        JSON / Config
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-4 pb-20 pt-4">
+
+    <!-- ========================================================= -->
+    <!-- STAGE 1: DIAGNÓSTICO (STUDY GUIDE)                        -->
+    <!-- ========================================================= -->
+    <section id="stage-1" class="stage-panel space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-sky-500/10 text-sky-300 border border-sky-500/20 mb-2">
+            STUDY GUIDE • PÁG. 326
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight">Diagnóstico Cirúrgico</h2>
+          <p class="text-sm text-slate-400 mt-1">Responda sem consultar. Se acertar na sorte, clique em <span class="text-amber-400 font-medium">Acertei no chute</span> para mapear lacunas reais.</p>
+        </div>
+        <button id="btn-gen-diag" onclick="generateDiagnosticWithAI()" class="px-4 py-2.5 rounded-full bg-gradient-to-r from-violet-500/20 to-sky-500/20 hover:from-violet-500/30 hover:to-sky-500/30 border border-violet-400/30 text-violet-200 text-xs sm:text-sm font-medium transition flex items-center justify-center gap-2 shadow-lg shadow-violet-500/10">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>
+          Gerar Novo Bloco Diagnóstico (IA)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Quiz Card (Left 7 cols) -->
+        <div class="lg:col-span-7 glass-card p-6 sm:p-7 space-y-6">
+          <div class="flex items-center justify-between">
+            <span id="diag-category-badge" class="px-3 py-1 rounded-full text-xs font-mono bg-white/5 text-teal-300 border border-white/10">Present & Past</span>
+            <span id="diag-progress-text" class="text-xs font-mono text-slate-400">Questão 1 / 12</span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+            <div id="diag-progress-bar" class="h-full bg-gradient-to-r from-teal-400 to-sky-400 rounded-full transition-all duration-300" style="width: 8%;"></div>
+          </div>
+
+          <!-- Question Text -->
+          <div id="diag-question-box" class="py-2">
+            <h3 id="diag-question-text" class="text-lg sm:text-xl font-medium text-white leading-relaxed">
+              Carregando questão...
+            </h3>
+            <p id="diag-units-hint" class="text-xs font-mono text-slate-500 mt-2">Units relacionadas: 1, 3</p>
+          </div>
+
+          <!-- Options -->
+          <div id="diag-options" class="space-y-3">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Guess Flag Button -->
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-white/5">
+            <button id="btn-flag-guess" onclick="toggleGuessFlag()" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2 border border-amber-500/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20">
+              <span>⚡</span>
+              <span id="btn-flag-guess-text">Acertei no chute (Marcar p/ estudo)</span>
+            </button>
+
+            <div class="flex items-center gap-2 justify-end">
+              <button onclick="prevDiagQuestion()" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 hover:bg-white/10 text-slate-300 transition">← Anterior</button>
+              <button onclick="nextDiagQuestion()" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-teal-400 hover:bg-teal-300 text-slate-950 font-semibold transition shadow-lg shadow-teal-500/20">Próxima →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Raio-X de Unidades Panel (Right 5 cols) -->
+        <div class="lg:col-span-5 glass-card p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-semibold text-white">Raio-X de Unidades</h3>
+              <p class="text-xs text-slate-400 mt-0.5">Clique em qualquer unidade para abrir a lição.</p>
+            </div>
+            <span id="xray-count" class="text-xs font-mono px-2.5 py-1 rounded-full bg-white/5 text-slate-300">0 mapeadas</span>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap gap-2 text-[11px] font-mono">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Crítico (Erro)
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Médio (Chute)
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Dominado
+            </span>
+          </div>
+
+          <!-- Badges Container -->
+          <div id="xray-badges" class="space-y-4 max-h-[360px] overflow-y-auto pr-1">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 2: LIÇÃO ATIVA (TEORIA + EXERCÍCIOS)                -->
+    <!-- ========================================================= -->
+    <section id="stage-2" class="stage-panel hidden space-y-6">
+      <!-- Top Selector & AI Unit Loader -->
+      <div class="glass-card p-4 sm:p-5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
+          <div class="relative flex-1 max-w-sm">
+            <label class="block text-[11px] font-mono text-slate-400 mb-1">UNIDADES CARREGADAS</label>
+            <select id="unit-selector" onchange="selectUnit(this.value)" class="w-full input-dark rounded-2xl px-4 py-2.5 text-sm font-medium appearance-none cursor-pointer">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+
+          <div class="flex-1">
+            <label class="block text-[11px] font-mono text-slate-400 mb-1">CARREGAR QUALQUER UMA DAS 145 UNIDADES COM IA</label>
+            <div class="flex gap-2">
+              <input id="ai-unit-input" list="murphy-toc-list" type="text" placeholder="Ex: Unit 38, Unit 121 ou 'Conditionals'..." class="flex-1 input-dark rounded-2xl px-4 py-2.5 text-sm" />
+              <datalist id="murphy-toc-list"></datalist>
+              <button id="btn-load-ai-unit" onclick="loadAnyUnitWithAI()" class="px-4 py-2.5 rounded-2xl bg-violet-500/20 hover:bg-violet-500/30 border border-violet-400/30 text-violet-200 text-xs sm:text-sm font-medium transition whitespace-nowrap flex items-center gap-1.5">
+                <span>✨</span> Carregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- US/UK Filter Toggle -->
+        <div class="flex items-center justify-between lg:justify-end gap-3 pt-2 lg:pt-4 border-t lg:border-t-0 border-white/5">
+          <div class="text-right">
+            <p class="text-xs font-medium text-white">Filtro Americano (US/UK)</p>
+            <p class="text-[11px] font-mono text-slate-400">Appendix 7</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="us-toggle-stage2" onchange="toggleUSMode(this.checked)" class="sr-only peer">
+            <div class="w-11 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-200 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500/60 border border-white/10"></div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Bento 2-Column Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Card: Teoria Enxuta (5 cols) -->
+        <div class="lg:col-span-5 glass-card p-6 space-y-5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span id="lesson-unit-tag" class="inline-block px-2.5 py-1 rounded-full text-xs font-mono bg-teal-500/15 text-teal-300 border border-teal-500/25 mb-2">UNIT 13</span>
+              <h2 id="lesson-title" class="text-xl font-semibold text-white">Present Perfect & Past 1</h2>
+            </div>
+            <button id="btn-mark-complete" onclick="toggleUnitComplete()" class="px-3 py-1.5 rounded-full text-xs font-medium border border-white/10 bg-white/5 text-slate-300 hover:bg-emerald-500/20 hover:text-emerald-300 hover:border-emerald-500/30 transition">
+              Marcar Dominada
+            </button>
+          </div>
+
+          <!-- Concise Rules -->
+          <div id="lesson-rules" class="space-y-3 text-sm text-slate-300 leading-relaxed">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Noticing Ativo Box -->
+          <div class="rounded-2xl p-4 bg-sky-500/10 border border-sky-400/25 space-y-1.5">
+            <div class="flex items-center gap-2 text-sky-300 text-xs font-mono font-semibold uppercase tracking-wider">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+              Noticing Ativo (Gatilhos)
+            </div>
+            <p id="lesson-noticing" class="text-xs sm:text-sm text-sky-100/90 leading-relaxed"></p>
+          </div>
+
+          <!-- US/UK Appendix 7 Note (Revealed when toggle is ON) -->
+          <div id="lesson-us-box" class="hidden rounded-2xl p-4 bg-amber-500/10 border border-amber-400/25 space-y-1.5">
+            <div class="flex items-center gap-2 text-amber-300 text-xs font-mono font-semibold uppercase">
+              <span>🇺🇸</span> Diferença Inglês Americano (Appendix 7)
+            </div>
+            <p id="lesson-us-note" class="text-xs sm:text-sm text-amber-100/90 leading-relaxed"></p>
+          </div>
+
+          <!-- Go to Output Lab -->
+          <button onclick="goToOutputLab()" class="w-full py-3 rounded-full bg-gradient-to-r from-teal-400 to-sky-400 hover:from-teal-300 hover:to-sky-300 text-slate-950 font-semibold text-sm transition shadow-lg shadow-teal-500/20 flex items-center justify-center gap-2">
+            Praticar Output com esta Unidade →
+          </button>
+        </div>
+
+        <!-- Right Card: Exercícios Interativos (7 cols) -->
+        <div class="lg:col-span-7 glass-card p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-semibold text-white">Exercícios Interativos</h3>
+              <p class="text-xs text-slate-400">Digite a resposta exata e pressione Enter ou clique em Verificar.</p>
+            </div>
+            <button id="btn-gen-exercises" onclick="generateInfiniteExercises()" class="px-4 py-2 rounded-full bg-violet-500/20 hover:bg-violet-500/30 border border-violet-400/30 text-violet-200 text-xs font-medium transition flex items-center justify-center gap-1.5">
+              <span>✨</span> Gerar +5 exercícios inéditos (IA)
+            </button>
+          </div>
+
+          <div id="lesson-exercises-list" class="space-y-4">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 3: LABORATÓRIO DE OUTPUT (IA + SHADOWING)           -->
+    <!-- ========================================================= -->
+    <section id="stage-3" class="stage-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span id="output-unit-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-violet-500/15 text-violet-300 border border-violet-500/25 mb-2">
+            OUTPUT HYPOTHESIS • UNIT 13
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight">Laboratório de Output</h2>
+          <p id="output-prompt-desc" class="text-sm text-slate-400 mt-1">Escreva 3 frases reais sobre a sua rotina aplicando a estrutura alvo.</p>
+        </div>
+
+        <!-- US/UK Toggle -->
+        <div class="flex items-center gap-3 glass-card-subtle px-4 py-2.5 rounded-full">
+          <span class="text-xs font-medium text-slate-300">🇺🇸 Foco Inglês Americano</span>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="us-toggle-stage3" onchange="toggleUSMode(this.checked)" class="sr-only peer">
+            <div class="w-10 h-5 bg-white/10 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-200 after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-teal-500/60 border border-white/10"></div>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Input Sentences Card (6 cols) -->
+        <div class="lg:col-span-6 glass-card p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-white">Suas 3 frases autorais</h3>
+            <span class="text-[11px] font-mono text-slate-400">Produção ativa</span>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs font-mono text-slate-400 mb-1 block">Frase 1</label>
+              <textarea id="output-s1" rows="2" placeholder="Ex: I have lived in Brazil my whole life, but last year I travelled to..." class="w-full input-dark rounded-2xl p-3.5 text-sm resize-none"></textarea>
+            </div>
+            <div>
+              <label class="text-xs font-mono text-slate-400 mb-1 block">Frase 2</label>
+              <textarea id="output-s2" rows="2" placeholder="Ex: I have already finished my work today, so now I'm studying English." class="w-full input-dark rounded-2xl p-3.5 text-sm resize-none"></textarea>
+            </div>
+            <div>
+              <label class="text-xs font-mono text-slate-400 mb-1 block">Frase 3</label>
+              <textarea id="output-s3" rows="2" placeholder="Ex: Yesterday I met a friend and we talked about our plans." class="w-full input-dark rounded-2xl p-3.5 text-sm resize-none"></textarea>
+            </div>
+          </div>
+
+          <button id="btn-analyze-output" onclick="analyzeOutputWithAI()" class="w-full py-3 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 hover:from-violet-400 hover:to-indigo-400 text-white font-semibold text-sm transition shadow-lg shadow-violet-500/25 flex items-center justify-center gap-2">
+            <span>✨</span> Analisar com IA (Sintaxe + Naturalidade)
+          </button>
+        </div>
+
+        <!-- AI Analysis Card + Shadowing (6 cols) -->
+        <div class="lg:col-span-6 space-y-5">
+          <!-- Translucent Violet Analysis Card -->
+          <div id="output-analysis-card" class="glass-violet p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-violet-400 animate-pulse"></span>
+                <h3 class="text-base font-semibold text-white">Análise de IA</h3>
+              </div>
+              <span id="analysis-score-badge" class="hidden px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Score: --</span>
+            </div>
+
+            <div id="output-analysis-empty" class="py-8 text-center space-y-2">
+              <p class="text-sm text-slate-300">Escreva suas frases ao lado e clique em <strong>Analisar com IA</strong>.</p>
+              <p class="text-xs text-slate-400">Você receberá correção sintática, explicação de Noticing e a versão natural em inglês nativo.</p>
+            </div>
+
+            <div id="output-analysis-loading" class="hidden space-y-3 py-4">
+              <div class="h-4 rounded-full shimmer w-3/4"></div>
+              <div class="h-16 rounded-2xl shimmer w-full"></div>
+              <div class="h-16 rounded-2xl shimmer w-full"></div>
+            </div>
+
+            <div id="output-analysis-result" class="hidden space-y-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Shadowing & Audio Practice Bar -->
+          <div class="glass-card p-5 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h4 class="text-sm font-semibold text-white flex items-center gap-2">
+                  <span>🎙️</span> Prática de Fala (Shadowing)
+                </h4>
+                <p class="text-xs text-slate-400">Ouça as frases naturais em voz alta e repita logo em seguida.</p>
+              </div>
+              <div class="flex items-center gap-1.5 bg-white/5 p-1 rounded-full border border-white/10">
+                <button onclick="setSpeechSpeed(0.85)" id="speed-085" class="px-2.5 py-1 rounded-full text-[11px] font-mono text-slate-300 hover:text-white transition">0.85x</button>
+                <button onclick="setSpeechSpeed(1.0)" id="speed-100" class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-teal-500/20 text-teal-300 transition">1.0x</button>
+              </div>
+            </div>
+
+            <!-- Waveform & Controls -->
+            <div class="flex items-center gap-4 bg-black/30 rounded-2xl p-3.5 border border-white/5">
+              <button id="btn-play-shadowing" onclick="playShadowingAudio()" class="w-11 h-11 rounded-full bg-teal-400 hover:bg-teal-300 text-slate-950 flex items-center justify-center shrink-0 transition shadow-lg shadow-teal-500/20" title="Ouvir frases naturais (en-US)">
+                <svg id="icon-play" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="icon-stop" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+              </button>
+
+              <!-- Animated Waveform -->
+              <div id="shadowing-waveform" class="flex-1 flex items-center justify-center gap-1.5 h-8">
+                <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+              </div>
+
+              <!-- Mic Record Button -->
+              <button id="btn-record-voice" onclick="toggleVoiceRecording()" class="px-3.5 py-2 rounded-full bg-white/5 hover:bg-rose-500/20 border border-white/10 hover:border-rose-500/30 text-xs font-medium text-slate-300 hover:text-rose-300 transition flex items-center gap-1.5 shrink-0">
+                <span id="rec-dot" class="w-2 h-2 rounded-full bg-rose-500"></span>
+                <span id="rec-label">Gravar</span>
+              </button>
+            </div>
+
+            <!-- User Playback Audio Element -->
+            <div id="user-recording-container" class="hidden pt-1">
+              <p class="text-[11px] font-mono text-slate-400 mb-1.5">Sua gravação:</p>
+              <audio id="user-audio-playback" controls class="w-full h-9 rounded-full"></audio>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 4: REVISÃO & SRS (ANKI EXPORT)                      -->
+    <!-- ========================================================= -->
+    <section id="stage-4" class="stage-panel hidden space-y-6">
+      <!-- Top Bento Stats Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="glass-card p-5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-mono text-slate-400 uppercase">Revisões na Fila (SRS)</p>
+            <p id="stat-srs-count" class="text-3xl font-bold text-white mt-1">0</p>
+            <p class="text-xs text-teal-400 mt-1">Prontos p/ Anki Cloze</p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-teal-500/15 border border-teal-500/25 flex items-center justify-center text-teal-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3l-3 3" /></svg>
+          </div>
+        </div>
+
+        <div class="glass-card p-5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-mono text-slate-400 uppercase">Unidades Dominadas</p>
+            <p id="stat-units-mastered" class="text-3xl font-bold text-white mt-1">0 / 9</p>
+            <p class="text-xs text-sky-400 mt-1">Meta Fase 1: Faxina Estrutural</p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/25 flex items-center justify-center text-sky-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+        </div>
+
+        <div class="glass-card p-5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-mono text-slate-400 uppercase">Retenção Estimada</p>
+            <p id="stat-retention-text" class="text-3xl font-bold text-white mt-1">0%</p>
+            <p class="text-xs text-violet-300 mt-1">Baseado no Diagnóstico & Prática</p>
+          </div>
+          <!-- Smooth SVG Circular Progress Gauge -->
+          <div class="relative w-16 h-16 flex items-center justify-center">
+            <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6"></circle>
+              <circle id="retention-gauge-circle" cx="32" cy="32" r="26" fill="none" stroke="url(#gaugeGrad)" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" class="transition-all duration-700"></circle>
+              <defs>
+                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#2DD4BF" />
+                  <stop offset="100%" stop-color="#8B5CF6" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span id="retention-gauge-label" class="absolute text-xs font-mono font-semibold text-white">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Exercícios Mistos (Left 6 cols) -->
+        <div class="lg:col-span-6 glass-card p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-semibold text-white">Exercícios Mistos</h3>
+              <p class="text-xs text-slate-400">Estilo <em>Additional Exercises</em> (pág. 302) misturando regras.</p>
+            </div>
+            <button id="btn-gen-mixed" onclick="generateMixedQuizWithAI()" class="px-4 py-2 rounded-full bg-violet-500/20 hover:bg-violet-500/30 border border-violet-400/30 text-violet-200 text-xs font-medium transition flex items-center justify-center gap-1.5">
+              <span>✨</span> Gerar Quiz Misto com IA
+            </button>
+          </div>
+
+          <div id="mixed-quiz-list" class="space-y-4">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Fila de Flashcards & Exportar Anki (Right 6 cols) -->
+        <div class="lg:col-span-6 glass-card p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-semibold text-white">Fila de Flashcards (Cloze)</h3>
+              <p class="text-xs text-slate-400">Clique em um card para virar e revisar, ou exporte tudo para o Anki.</p>
+            </div>
+            <button onclick="exportAnkiCSV()" class="px-4 py-2.5 rounded-full bg-gradient-to-r from-teal-400 to-sky-400 hover:from-teal-300 hover:to-sky-300 text-slate-950 font-semibold text-xs transition shadow-lg shadow-teal-500/25 flex items-center justify-center gap-1.5">
+              <span>💾</span> Exportar para Anki (.CSV)
+            </button>
+          </div>
+
+          <div id="srs-cards-list" class="space-y-3 max-h-[440px] overflow-y-auto pr-1">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- SETTINGS & JSON BACKUP MODAL                              -->
+  <!-- ========================================================= -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="glass-card max-w-lg w-full p-6 space-y-5 border border-white/15">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-semibold text-white">Configurações & Backup JSON</h3>
+        <button onclick="closeSettingsModal()" class="p-1.5 rounded-full hover:bg-white/10 text-slate-400 hover:text-white transition">✕</button>
+      </div>
+
+      <!-- Optional API Key Override (for local offline use outside Canvas) -->
+      <div class="space-y-2">
+        <label class="text-xs font-mono text-slate-400 block">CHAVE GEMINI API (OPCIONAL — DEIXE VAZIO NO CANVAS)</label>
+        <input id="custom-api-key-input" type="password" placeholder="Padrão automático do ambiente ativo..." class="w-full input-dark rounded-2xl px-4 py-2.5 text-sm" />
+        <p class="text-[11px] text-slate-400">Salva apenas no seu navegador (<code class="font-mono text-teal-300">localStorage</code>). Se estiver rodando no Canvas, deixe em branco.</p>
+      </div>
+
+      <!-- Export / Import JSON -->
+      <div class="pt-3 border-t border-white/10 space-y-3">
+        <p class="text-xs font-mono text-slate-400">BACKUP DE PROGRESSO & PACOTES DE UNIDADES</p>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportProgressJSON()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 text-xs font-medium text-white transition">
+            ⬇ Exportar Progresso (.JSON)
+          </button>
+          <label class="px-4 py-2 rounded-full bg-teal-500/20 hover:bg-teal-500/30 border border-teal-500/30 text-xs font-medium text-teal-200 transition cursor-pointer">
+            ⬆ Importar (.JSON)
+            <input type="file" accept=".json" onchange="importProgressJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Reset Progress -->
+      <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+        <button id="btn-reset-confirm" onclick="handleResetClick()" class="px-4 py-2 rounded-full bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-medium transition">
+          Limpar todo o progresso
+        </button>
+        <button onclick="saveSettings()" class="px-5 py-2 rounded-full bg-teal-400 hover:bg-teal-300 text-slate-950 font-semibold text-xs transition">
+          Salvar & Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC                                         -->
+  <!-- ========================================================= -->
+  <script>
+    // =========================================================================
+    // 1. INITIAL DATA: DIAGNOSTIC QUESTIONS & CURATED MURPHY 5TH ED. UNITS
+    // =========================================================================
+    const DEFAULT_DIAGNOSTIC_QUESTIONS = [
+      {
+        id: 'd1', category: 'Present & Past',
+        question: "At first I didn't like my job, but ___ to enjoy it now.",
+        options: { A: "I'm starting", B: "I start" },
+        correct: 'A', units: [1, 3],
+        explanation: "Usamos Present Continuous ('I'm starting') para mudanças acontecendo ao redor do momento presente."
+      },
+      {
+        id: 'd2', category: 'Present & Past',
+        question: "I don't understand this sentence. What ___?",
+        options: { A: "does mean this word", B: "does this word mean", C: "means this word" },
+        correct: 'B', units: [2, 49],
+        explanation: "Em perguntas no Present Simple, a ordem é: auxiliar (does) + sujeito (this word) + verbo base (mean)."
+      },
+      {
+        id: 'd3', category: 'Word Order & Present',
+        question: "Robert ___ away two or three times a year.",
+        options: { A: "is going usually", B: "is usually going", C: "usually goes", D: "goes usually" },
+        correct: 'C', units: [2, 3, 110],
+        explanation: "Hábitos repetidos usam Present Simple ('goes') e advérbios de frequência ('usually') vêm ANTES do verbo principal."
+      },
+      {
+        id: 'd4', category: 'Past Simple',
+        question: "It was a boring weekend. ___ anything.",
+        options: { A: "I didn't", B: "I don't do", C: "I didn't do" },
+        correct: 'C', units: [5],
+        explanation: "Na negativa do Past Simple, 'didn't' é o auxiliar e 'do' é o verbo principal ('I didn't do')."
+      },
+      {
+        id: 'd5', category: 'Past Continuous vs Simple',
+        question: "Matt ___ while we were having dinner.",
+        options: { A: "phoned", B: "was phoning", C: "has phoned" },
+        correct: 'A', units: [6, 14],
+        explanation: "Ação curta que interrompe uma ação em andamento ('were having dinner') vai no Past Simple ('phoned')."
+      },
+      {
+        id: 'd6', category: 'Present Perfect',
+        question: "Look! Somebody ___ that window.",
+        options: { A: "broke", B: "has broken", C: "was breaking" },
+        correct: 'B', units: [7, 13],
+        explanation: "Ação passada com resultado visível agora ('Look!') usa Present Perfect ('has broken')."
+      },
+      {
+        id: 'd7', category: 'Modals',
+        question: "You've been travelling all day. You ___ be tired.",
+        options: { A: "can't", B: "must", C: "should" },
+        correct: 'B', units: [28],
+        explanation: "Usamos 'must' para deduções lógicas com alta certeza."
+      },
+      {
+        id: 'd8', category: '-ing and to...',
+        question: "I don't mind ___ alone, but I'd rather be with other people.",
+        options: { A: "to be", B: "being", C: "be" },
+        correct: 'B', units: [53, 56],
+        explanation: "O verbo 'mind' exige sempre o próximo verbo com -ing ('mind being')."
+      },
+      {
+        id: 'd9', category: 'Be/Get Used To',
+        question: "I'm not used to ___ on the left.",
+        options: { A: "drive", B: "driving", C: "drove" },
+        correct: 'B', units: [61],
+        explanation: "Em 'be used to' (estar acostumado a), 'to' é preposição, por isso exige verbo com -ing ('driving')."
+      },
+      {
+        id: 'd10', category: 'Word Order',
+        question: "Which sentence has the correct word order?",
+        options: {
+          A: "Ben walks every morning to work.",
+          B: "Ben walks to work every morning.",
+          C: "Every morning walks Ben to work."
+        },
+        correct: 'B', units: [109],
+        explanation: "A ordem padrão em inglês é: Verbo + Lugar ('to work') + Tempo ('every morning')."
+      },
+      {
+        id: 'd11', category: 'Conjunctions',
+        question: "___ it rained a lot, we enjoyed our holiday.",
+        options: { A: "Despite", B: "In spite of", C: "Although" },
+        correct: 'C', units: [113],
+        explanation: "'Although' é seguido de sujeito + verbo ('it rained'). 'Despite/In spite of' exigem substantivo ou -ing."
+      },
+      {
+        id: 'd12', category: 'Prepositions (Time)',
+        question: "I fell asleep ___ the movie.",
+        options: { A: "during", B: "for", C: "while" },
+        correct: 'A', units: [119],
+        explanation: "'During' + substantivo ('the movie') indica quando algo aconteceu. 'For' indica duração ('for 2 hours')."
+      }
+    ];
+
+    const DEFAULT_UNITS = {
+      2: {
+        number: 2,
+        title: "Present Simple (I do)",
+        rules: [
+          "<strong>Uso principal:</strong> Fatos gerais, rotinas e coisas que acontecem repetidamente (<em>Nurses look after patients. The earth goes round the sun.</em>).",
+          "<strong>Terceira pessoa (he/she/it):</strong> Sempre adiciona <code>-s</code> ou <code>-es</code> na afirmativa (<em>He works, she teaches, it goes</em>).",
+          "<strong>Perguntas e negativas:</strong> Use <code>do/does</code> + verbo na forma base, sem 's' (<em>What does this word mean?</em> — nunca <em>What means this word?</em>)."
+        ],
+        noticing: "Gatilhos comuns: <code>usually, always, often, every morning, twice a year</code>. Atenção: nunca esqueça o auxiliar <code>do/does</code> em perguntas.",
+        usNote: "No inglês americano e britânico o Present Simple funciona igual, mas em expressões de posse o americano prefere fortemente <em>Do you have...? / I don't have</em> em vez de <em>Have you got...?</em> (Unit 17).",
+        exercises: [
+          { prompt: "What ___ this word ___? (mean)", answer: "does ... mean", accept: ["does / mean", "does mean", "does this word mean"], cloze: "What {{c1::does}} this word {{c1::mean}}?" },
+          { prompt: "Rice ___ in cold climates. (not / grow)", answer: "doesn't grow", accept: ["does not grow"], cloze: "Rice {{c1::doesn't grow}} in cold climates." },
+          { prompt: "How often ___ you ___ to the dentist? (go)", answer: "do ... go", accept: ["do / go", "do go"], cloze: "How often {{c1::do}} you {{c1::go}} to the dentist?" },
+          { prompt: "My sister ___ English at a local school. (teach)", answer: "teaches", accept: [], cloze: "My sister {{c1::teaches}} English at a local school." }
+        ]
+      },
+      3: {
+        number: 3,
+        title: "Present Continuous vs Present Simple 1",
+        rules: [
+          "<strong>Present Continuous (I am doing):</strong> Ações acontecendo <em>agora</em> ou situações temporárias em mudança (<em>The water is boiling. I'm living with friends until I find a place.</em>).",
+          "<strong>Present Simple (I do):</strong> Coisas em geral ou permanentes (<em>Water boils at 100°C. My parents live in London.</em>).",
+          "<strong>Always + -ing:</strong> Usado para reclamar de algo que acontece com frequência demais (<em>I'm always losing my keys!</em>)."
+        ],
+        noticing: "Pergunte a si mesmo: isso é <code>temporário / acontecendo agora</code> (am/is/are + -ing) ou <code>permanente / rotina</code> (do/does)?",
+        usNote: "Em ambos os dialetos a distinção é idêntica. Apenas note que no inglês americano falado, expressões como <em>I'm loving it</em> (com verbos de estado) são comuns em contextos informais.",
+        exercises: [
+          { prompt: "Let's go out. It ___ now. (not / rain)", answer: "isn't raining", accept: ["is not raining"], cloze: "Let's go out. It {{c1::isn't raining}} now." },
+          { prompt: "Julia is very good at languages. She ___ four languages. (speak)", answer: "speaks", accept: [], cloze: "Julia is very good at languages. She {{c1::speaks}} four languages." },
+          { prompt: "Hurry up! Everybody ___ for you. (wait)", answer: "is waiting", accept: ["'s waiting"], cloze: "Hurry up! Everybody {{c1::is waiting}} for you." },
+          { prompt: "The River Nile ___ into the Mediterranean. (flow)", answer: "flows", accept: [], cloze: "The River Nile {{c1::flows}} into the Mediterranean." }
+        ]
+      },
+      13: {
+        number: 13,
+        title: "Present Perfect & Past 1 (I have done vs I did)",
+        rules: [
+          "<strong>Present Perfect (have/has + particípio):</strong> Ação no passado com <em>conexão ou resultado no presente</em> (<em>I've lost my key</em> = ainda estou sem ela agora).",
+          "<strong>Past Simple (did):</strong> Ação concluída em um tempo <em>fechado no passado</em> (<em>I lost my key yesterday</em>).",
+          "<strong>Regra de Ouro:</strong> NUNCA use Present Perfect com marcadores de tempo fechado como <em>yesterday, last week, in 2019, ten minutes ago</em>."
+        ],
+        noticing: "Gatilhos de <strong>Past Simple</strong>: <code>yesterday, ago, last night, in 2020</code>. Gatilhos de <strong>Present Perfect</strong>: <code>just, already, yet, since, so far</code>.",
+        usNote: "No inglês americano (Appendix 7), é muito comum e aceito usar <strong>Past Simple</strong> com <em>just, already</em> e <em>yet</em>: ex. <em>I already ate</em> / <em>Did you finish yet?</em> (enquanto o britânico prefere <em>I've already eaten</em>).",
+        exercises: [
+          { prompt: "Look! Somebody ___ that window. (break)", answer: "has broken", accept: ["'s broken"], cloze: "Look! Somebody {{c1::has broken}} that window." },
+          { prompt: "I ___ my key yesterday, so I couldn't get in. (lose)", answer: "lost", accept: [], cloze: "I {{c1::lost}} my key yesterday, so I couldn't get in." },
+          { prompt: "We ___ to bed very early last night. (go)", answer: "went", accept: [], cloze: "We {{c1::went}} to bed very early last night." },
+          { prompt: "Sarah ___ yet. We are still waiting for her. (not / arrive)", answer: "hasn't arrived", accept: ["has not arrived", "didn't arrive"], cloze: "Sarah {{c1::hasn't arrived}} yet. We are still waiting for her." }
+        ]
+      },
+      28: {
+        number: 28,
+        title: "Must and Can't (Dedução Lógica)",
+        rules: [
+          "<strong>Must (certeza positiva):</strong> Usamos quando temos certeza lógica de que algo é verdade (<em>You've been travelling all day. You must be tired.</em>).",
+          "<strong>Can't (certeza negativa):</strong> Usamos quando achamos impossível que algo seja verdade (<em>You've just had lunch. You can't be hungry already.</em>). Nunca use <em>mustn't</em> para dedução!",
+          "<strong>No passado:</strong> Use <code>must have + particípio</code> ou <code>can't/couldn't have + particípio</code>."
+        ],
+        noticing: "Se o contexto mostra uma <code>evidência forte</code>, o oposto lógico de <code>must be</code> é <code>can't be</code> (e não <em>mustn't be</em>).",
+        usNote: "No inglês americano, para dedução negativa no passado, <em>couldn't have</em> é ainda mais frequente que <em>can't have</em> (ex: <em>She couldn't have gotten my message</em>).",
+        exercises: [
+          { prompt: "That restaurant ___ be very good. It's always full of people.", answer: "must", accept: [], cloze: "That restaurant {{c1::must}} be very good. It's always full of people." },
+          { prompt: "This bill ___ be correct. It's much too high!", answer: "can't", accept: ["cannot"], cloze: "This bill {{c1::can't}} be correct. It's much too high!" },
+          { prompt: "You got here very quickly. You ___ have driven very fast.", answer: "must", accept: [], cloze: "You got here very quickly. You {{c1::must}} have driven very fast." },
+          { prompt: "Bill and Sue always stay at five-star hotels. They ___ be short of money.", answer: "can't", accept: ["cannot"], cloze: "Bill and Sue always stay at five-star hotels. They {{c1::can't}} be short of money." }
+        ]
+      },
+      56: {
+        number: 56,
+        title: "Verb + -ing or to... 1 (Remember, Regret, Go on)",
+        rules: [
+          "<strong>Remember + -ing:</strong> Lembrar de algo que você <em>já fez</em> no passado (<em>I remember locking the door</em>).",
+          "<strong>Remember + to...:</strong> Lembrar de fazer uma tarefa <em>antes</em> de fazê-la (<em>Please remember to lock the door</em>).",
+          "<strong>Regret + -ing:</strong> Arrepender-se de algo feito. <strong>Regret + to say/tell:</strong> Lamentar informar algo formalmente."
+        ],
+        noticing: "Pense na linha do tempo: <code>-ing</code> olha para trás (memória); <code>to + verbo</code> olha para frente (obrigação/próximo passo).",
+        usNote: "Uso idêntico no inglês americano e britânico.",
+        exercises: [
+          { prompt: "I know I locked the door. I clearly remember ___ it. (lock)", answer: "locking", accept: [], cloze: "I know I locked the door. I clearly remember {{c1::locking}} it." },
+          { prompt: "Please remember ___ the door when you go out. (lock)", answer: "to lock", accept: [], cloze: "Please remember {{c1::to lock}} the door when you go out." },
+          { prompt: "I now regret ___ what I said. I shouldn't have said it. (say)", answer: "saying", accept: [], cloze: "I now regret {{c1::saying}} what I said." },
+          { prompt: "We regret ___ you that your application was unsuccessful. (inform)", answer: "to inform", accept: [], cloze: "We regret {{c1::to inform}} you that your application was unsuccessful." }
+        ]
+      },
+      61: {
+        number: 61,
+        title: "Be / Get Used To... (I'm used to doing)",
+        rules: [
+          "<strong>Be used to + substantivo/-ing:</strong> Estar acostumado com algo (não é mais estranho para você). Ex: <em>I'm used to driving on the left.</em>",
+          "<strong>Get used to + substantivo/-ing:</strong> Estar se acostumando (processo de adaptação). Ex: <em>You'll soon get used to the noise.</em>",
+          "<strong>Armadilha clássica:</strong> Não confunda com <code>used to + verbo base</code> (Unit 18), que significa hábito antigo no passado (<em>I used to drive a lot</em>)."
+        ],
+        noticing: "Se houver <code>be</code> ou <code>get</code> antes de <code>used to</code>, o verbo seguinte OBRIGATORIAMENTE ganha <code>-ing</code>.",
+        usNote: "Uso idêntico no inglês americano e britânico. Na fala rápida americana, 'used to' soa como 'yusta'.",
+        exercises: [
+          { prompt: "Lisa is used to ___ on the left now. (drive)", answer: "driving", accept: [], cloze: "Lisa is used to {{c1::driving}} on the left now." },
+          { prompt: "I'm not used to ___ so early in the morning. (get up)", answer: "getting up", accept: [], cloze: "I'm not used to {{c1::getting up}} so early in the morning." },
+          { prompt: "It took me a while to get used to ___ in a big city. (live)", answer: "living", accept: [], cloze: "It took me a while to get used to {{c1::living}} in a big city." },
+          { prompt: "When I was a child, I used to ___ football every day. (play)", answer: "play", accept: [], cloze: "When I was a child, I used to {{c1::play}} football every day." }
+        ]
+      },
+      109: {
+        number: 109,
+        title: "Word Order 1 (Verb + Object; Place & Time)",
+        rules: [
+          "<strong>Verbo + Objeto juntos:</strong> Nunca coloque advérbios ou tempo entre o verbo e o objeto. Correto: <em>I like my job very much</em> (nunca <em>I like very much my job</em>).",
+          "<strong>Lugar ANTES de Tempo:</strong> A ordem natural no fim da frase é sempre <code>Place + Time</code> (<em>Ben walks to work every morning</em>).",
+          "<strong>Ênfase no tempo:</strong> É possível colocar o tempo no <em>início</em> da frase (<em>Every morning Ben walks to work</em>), mas nunca no meio entre verbo e lugar."
+        ],
+        noticing: "Fórmula mental anti-português: <code>Sujeito + Verbo + Objeto + Lugar + Tempo</code>.",
+        usNote: "A regra de ordem das palavras (SVOPT) é rigorosamente igual no inglês americano e britânico.",
+        exercises: [
+          { prompt: "Ordene: (to work / Ben / every morning / walks)", answer: "Ben walks to work every morning", accept: ["Ben walks to work every morning."], cloze: "{{c1::Ben walks to work every morning}}." },
+          { prompt: "Ordene: (very much / I / this city / like)", answer: "I like this city very much", accept: ["I like this city very much."], cloze: "{{c1::I like this city very much}}." },
+          { prompt: "Ordene: (at the airport / we / early / arrived)", answer: "We arrived at the airport early", accept: ["We arrived at the airport early."], cloze: "{{c1::We arrived at the airport early}}." },
+          { prompt: "Ordene: (English / speaks / she / fluently)", answer: "She speaks English fluently", accept: ["She speaks English fluently."], cloze: "{{c1::She speaks English fluently}}." }
+        ]
+      },
+      113: {
+        number: 113,
+        title: "Although / Though / In Spite Of / Despite",
+        rules: [
+          "<strong>Although / Even though + Sujeito + Verbo:</strong> Usados antes de uma oração completa (<em>Although it rained a lot, they had a good time</em>).",
+          "<strong>In spite of / Despite + Substantivo / -ing:</strong> Nunca use sujeito+verbo direto após eles (<em>Despite the rain / In spite of feeling tired</em>).",
+          "<strong>Cuidado:</strong> Nunca diga <em>despite of</em>! É <code>despite</code> (sem 'of') ou <code>in spite of</code>."
+        ],
+        noticing: "Olhe o que vem logo depois da lacuna: tem <code>sujeito + verbo</code>? Use <code>although</code>. É um <code>substantivo ou -ing</code>? Use <code>despite / in spite of</code>.",
+        usNote: "No inglês americano falado, <em>though</em> no final da frase (<em>The house isn't great. I like the garden, though.</em>) é extremamente comum.",
+        exercises: [
+          { prompt: "___ it rained a lot, we enjoyed our holiday. (Although / Despite)", answer: "Although", accept: ["although"], cloze: "{{c1::Although}} it rained a lot, we enjoyed our holiday." },
+          { prompt: "___ all our careful plans, a lot of things went wrong. (Although / Despite)", answer: "Despite", accept: ["despite", "In spite of", "in spite of"], cloze: "{{c1::Despite}} all our careful plans, a lot of things went wrong." },
+          { prompt: "I didn't get the job ___ I had all the necessary qualifications. (although / in spite of)", answer: "although", accept: ["Although"], cloze: "I didn't get the job {{c1::although}} I had all the necessary qualifications." },
+          { prompt: "She went to work ___ feeling unwell. (despite / although)", answer: "despite", accept: ["Despite", "in spite of"], cloze: "She went to work {{c1::despite}} feeling unwell." }
+        ]
+      },
+      119: {
+        number: 119,
+        title: "During / For / While",
+        rules: [
+          "<strong>For + período de tempo (quanto tempo):</strong> Responde 'how long?' (<em>for three days, for two hours, for a week</em>).",
+          "<strong>During + substantivo (quando):</strong> Indica durante qual evento algo aconteceu (<em>during the movie, during the strike</em>).",
+          "<strong>While + sujeito + verbo:</strong> Liga duas ações acontecendo ao mesmo tempo (<em>I fell asleep while I was watching TV</em>)."
+        ],
+        noticing: "<code>For</code> = número/duração; <code>During</code> = nome de um evento; <code>While</code> = sujeito + verbo.",
+        usNote: "Uso idêntico no inglês americano e britânico. Note apenas que o britânico usa <em>at weekends</em> e o americano usa <em>on weekends</em>.",
+        exercises: [
+          { prompt: "It rained ___ three days without stopping. (for / during)", answer: "for", accept: [], cloze: "It rained {{c1::for}} three days without stopping." },
+          { prompt: "I fell asleep ___ the movie. (for / during / while)", answer: "during", accept: [], cloze: "I fell asleep {{c1::during}} the movie." },
+          { prompt: "We met a lot of interesting people ___ we were on holiday. (during / while)", answer: "while", accept: [], cloze: "We met a lot of interesting people {{c1::while}} we were on holiday." },
+          { prompt: "We were stuck in a traffic jam ___ two hours. (for / during)", answer: "for", accept: [], cloze: "We were stuck in a traffic jam {{c1::for}} two hours." }
+        ]
+      }
+    };
+
+    const MURPHY_TOC_SUGGESTIONS = [
+      "Unit 1 - Present continuous (I am doing)",
+      "Unit 5 - Past simple (I did)",
+      "Unit 6 - Past continuous (I was doing)",
+      "Unit 7 - Present perfect 1 (I have done)",
+      "Unit 9 - Present perfect continuous (I have been doing)",
+      "Unit 12 - For and since; when...? and how long...?",
+      "Unit 15 - Past perfect (I had done)",
+      "Unit 18 - Used to (do)",
+      "Unit 23 - I will and I'm going to",
+      "Unit 26 - Can, could and (be) able to",
+      "Unit 31 - Have to and must",
+      "Unit 38 - If I do... and If I did... (Conditionals)",
+      "Unit 40 - If I had known... I wish I had known...",
+      "Unit 42 - Passive 1 (is done / was done)",
+      "Unit 46 - Have something done",
+      "Unit 49 - Questions 1",
+      "Unit 52 - Question tags (do you? isn't it?)",
+      "Unit 60 - Preposition (in/for/about) + -ing",
+      "Unit 110 - Word order 2 (adverbs with the verb)",
+      "Unit 117 - Like and as",
+      "Unit 120 - By and until; by the time...",
+      "Unit 121 - At/on/in (time)",
+      "Unit 123 - In/at/on (position) 1",
+      "Unit 137 - Phrasal verbs 1 (Introduction)"
+    ];
+
+    const DEFAULT_MIXED_QUIZ = [
+      { prompt: "Matt ___ while we were having dinner. (phone)", answer: "phoned", unit: 6, hint: "Past Simple vs Past Continuous" },
+      { prompt: "I'm not used to ___ on the left. (drive)", answer: "driving", unit: 61, hint: "Be used to + -ing" },
+      { prompt: "___ it rained a lot, they had a good time. (Although / Despite)", answer: "Although", unit: 113, hint: "Conjunction + subject + verb" },
+      { prompt: "We were stuck in traffic ___ two hours. (for / during)", answer: "for", unit: 119, hint: "Duração de tempo" }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'murphy_flow_ai_state_v1';
+
+    let state = {
+      currentStage: 1,
+      activeUnitId: 13,
+      usMode: true,
+      customApiKey: '',
+      diagnosticQuestions: JSON.parse(JSON.stringify(DEFAULT_DIAGNOSTIC_QUESTIONS)),
+      diagIndex: 0,
+      diagAnswers: {}, // { qId: { selected: 'A', isCorrect: true, guessed: false } }
+      units: JSON.parse(JSON.stringify(DEFAULT_UNITS)),
+      completedUnits: [],
+      srsCards: [], // { id, front, back, unit, source, createdAt }
+      mixedQuiz: JSON.parse(JSON.stringify(DEFAULT_MIXED_QUIZ)),
+      lastAnalysis: null,
+      speechSpeed: 1.0
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = {
+            ...state,
+            ...parsed,
+            units: { ...DEFAULT_UNITS, ...(parsed.units || {}) }
+          };
+        }
+      } catch (e) {
+        console.warn('Falha ao carregar localStorage:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Falha ao salvar localStorage:', e);
+      }
+      updateGlobalBadges();
+    }
+
+    // =========================================================================
+    // 3. GEMINI API HELPER WITH EXPONENTIAL BACKOFF
+    // =========================================================================
+    async function callGeminiJSON(promptText, responseSchema, systemInstruction = "") {
+      const apiKey = state.customApiKey ? state.customApiKey.trim() : "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: responseSchema
+        }
+      };
+
+      if (systemInstruction) {
+        payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+      }
+
+      const delays = [1000, 2000, 4000];
+      let lastError = null;
+
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Resposta vazia da IA');
+          return JSON.parse(text);
+        } catch (err) {
+          lastError = err;
+          if (attempt < delays.length) {
+            await new Promise(res => setTimeout(res, delays[attempt]));
+          }
+        }
+      }
+      throw lastError || new Error('Erro de conexão com a API Gemini');
+    }
+
+    // =========================================================================
+    // 4. UI UTILITIES & TOASTS (NO alert() / confirm())
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        info: 'border-sky-400/30 bg-slate-900/95 text-sky-200',
+        success: 'border-emerald-400/30 bg-slate-900/95 text-emerald-200',
+        warning: 'border-amber-400/30 bg-slate-900/95 text-amber-200',
+        error: 'border-rose-400/30 bg-slate-900/95 text-rose-200'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border backdrop-blur-md shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3400);
+    }
+
+    function switchStage(stageNum) {
+      state.currentStage = stageNum;
+      [1, 2, 3, 4].forEach(n => {
+        const panel = document.getElementById(`stage-${n}`);
+        const btn = document.getElementById(`nav-stage-${n}`);
+        if (n === stageNum) {
+          panel.classList.remove('hidden');
+          btn.className = 'nav-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 bg-teal-400/20 text-teal-300 border border-teal-400/30 shadow-inner';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'nav-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap flex items-center gap-1.5 text-slate-400 hover:text-slate-200 hover:bg-white/5 border border-transparent';
+        }
+      });
+
+      if (stageNum === 1) renderDiagnostic();
+      if (stageNum === 2) renderLessonStage();
+      if (stageNum === 3) renderOutputStage();
+      if (stageNum === 4) renderReviewStage();
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateGlobalBadges() {
+      const badge = document.getElementById('nav-srs-badge');
+      if (badge) badge.textContent = state.srsCards.length;
+    }
+
+    function toggleUSMode(checked) {
+      state.usMode = checked;
+      document.getElementById('us-toggle-stage2').checked = checked;
+      document.getElementById('us-toggle-stage3').checked = checked;
+      renderLessonStage();
+      saveState();
+    }
+
+    function addSRSCard(front, back, unit, source = 'Lição') {
+      const exists = state.srsCards.some(c => c.front.toLowerCase() === front.toLowerCase());
+      if (exists) {
+        showToast('Esse flashcard já está na sua fila do Anki.', 'info');
+        return;
+      }
+      state.srsCards.unshift({
+        id: 'card_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        front,
+        back,
+        unit,
+        source,
+        createdAt: new Date().toISOString()
+      });
+      saveState();
+      showToast('Flashcard Cloze adicionado à fila do Anki!', 'success');
+    }
+
+    // =========================================================================
+    // 5. STAGE 1: DIAGNÓSTICO (STUDY GUIDE)
+    // =========================================================================
+    function renderDiagnostic() {
+      const qs = state.diagnosticQuestions;
+      if (state.diagIndex >= qs.length) state.diagIndex = 0;
+      const q = qs[state.diagIndex];
+      const ans = state.diagAnswers[q.id];
+
+      document.getElementById('diag-category-badge').textContent = q.category;
+      document.getElementById('diag-progress-text').textContent = `Questão ${state.diagIndex + 1} / ${qs.length}`;
+      document.getElementById('diag-progress-bar').style.width = `${((state.diagIndex + 1) / qs.length) * 100}%`;
+      document.getElementById('diag-question-text').textContent = q.question;
+      document.getElementById('diag-units-hint').textContent = `Murphy 5th Ed • Units relacionadas: ${q.units.join(', ')}`;
+
+      // Render Options
+      const optsContainer = document.getElementById('diag-options');
+      optsContainer.innerHTML = '';
+
+      Object.entries(q.options).forEach(([key, text]) => {
+        const isSelected = ans?.selected === key;
+        const isCorrectOpt = key === q.correct;
+
+        let cls = 'w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between gap-3 ';
+        if (!ans) {
+          cls += 'bg-white/[0.03] border-white/10 hover:bg-white/[0.07] hover:border-teal-400/40 text-slate-200';
+        } else if (isCorrectOpt) {
+          cls += 'bg-emerald-500/15 border-emerald-400/50 text-emerald-100';
+        } else if (isSelected && !isCorrectOpt) {
+          cls += 'bg-rose-500/15 border-rose-400/50 text-rose-100';
+        } else {
+          cls += 'bg-white/[0.02] border-white/5 text-slate-500';
+        }
+
+        const btn = document.createElement('button');
+        btn.className = cls;
+        btn.onclick = () => selectDiagOption(key);
+        btn.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-semibold ${isSelected ? 'bg-teal-400 text-slate-950' : 'bg-white/10 text-slate-300'}">${key}</span>
+            <span class="text-sm sm:text-base">${text}</span>
+          </div>
+          ${ans && isCorrectOpt ? '<span class="text-emerald-400 text-sm font-bold">✓</span>' : ''}
+          ${ans && isSelected && !isCorrectOpt ? '<span class="text-rose-400 text-sm font-bold">✕</span>' : ''}
+        `;
+        optsContainer.appendChild(btn);
+      });
+
+      // Explanation feedback if answered
+      if (ans && q.explanation) {
+        const expEl = document.createElement('div');
+        expEl.className = `p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed border ${ans.isCorrect ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-200' : 'bg-rose-500/10 border-rose-500/20 text-rose-200'}`;
+        expEl.innerHTML = `<strong>${ans.isCorrect ? 'Correto!' : 'Atenção:'}</strong> ${q.explanation}`;
+        optsContainer.appendChild(expEl);
+      }
+
+      // Update Guess Flag Button
+      const flagBtn = document.getElementById('btn-flag-guess');
+      const flagText = document.getElementById('btn-flag-guess-text');
+      if (ans?.guessed) {
+        flagBtn.className = 'px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 border border-amber-400 bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20';
+        flagText.textContent = 'Marcado como Chute (Prioridade Média)';
+      } else {
+        flagBtn.className = 'px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2 border border-amber-500/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20';
+        flagText.textContent = 'Acertei no chute (Marcar p/ estudo)';
+      }
+
+      renderXRayPanel();
+    }
+
+    function selectDiagOption(key) {
+      const q = state.diagnosticQuestions[state.diagIndex];
+      const isCorrect = key === q.correct;
+      const prevGuessed = state.diagAnswers[q.id]?.guessed || false;
+
+      state.diagAnswers[q.id] = {
+        selected: key,
+        isCorrect,
+        guessed: prevGuessed
+      };
+
+      // Auto-add wrong answers to SRS Cloze
+      if (!isCorrect) {
+        const clozeSentence = q.question.replace('___', `{{c1::${q.options[q.correct]}}}`);
+        addSRSCard(clozeSentence, `Unit ${q.units.join(', ')} — ${q.explanation}`, q.units[0], 'Diagnóstico');
+      }
+
+      saveState();
+      renderDiagnostic();
+    }
+
+    function toggleGuessFlag() {
+      const q = state.diagnosticQuestions[state.diagIndex];
+      if (!state.diagAnswers[q.id]) {
+        state.diagAnswers[q.id] = { selected: null, isCorrect: true, guessed: true };
+      } else {
+        state.diagAnswers[q.id].guessed = !state.diagAnswers[q.id].guessed;
+      }
+
+      if (state.diagAnswers[q.id].guessed) {
+        const clozeSentence = q.question.replace('___', `{{c1::${q.options[q.correct]}}}`);
+        addSRSCard(clozeSentence, `Chute no Diagnóstico (Unit ${q.units.join(', ')}) — ${q.explanation}`, q.units[0], 'Chute');
+      }
+      saveState();
+      renderDiagnostic();
+    }
+
+    function nextDiagQuestion() {
+      if (state.diagIndex < state.diagnosticQuestions.length - 1) {
+        state.diagIndex++;
+        renderDiagnostic();
+      } else {
+        showToast('Você chegou ao fim deste bloco! Confira seu Raio-X ao lado ou gere um novo bloco com IA.', 'success');
+      }
+    }
+
+    function prevDiagQuestion() {
+      if (state.diagIndex > 0) {
+        state.diagIndex--;
+        renderDiagnostic();
+      }
+    }
+
+    function renderXRayPanel() {
+      const unitStatus = {}; // { unitNum: 'critico' | 'medio' | 'dominado' }
+      const priorityRank = { critico: 3, medio: 2, dominado: 1 };
+
+      state.diagnosticQuestions.forEach(q => {
+        const ans = state.diagAnswers[q.id];
+        if (!ans) return;
+        let status = 'dominado';
+        if (!ans.isCorrect) status = 'critico';
+        else if (ans.guessed) status = 'medio';
+
+        q.units.forEach(u => {
+          if (!unitStatus[u] || priorityRank[status] > priorityRank[unitStatus[u]]) {
+            unitStatus[u] = status;
+          }
+        });
+      });
+
+      const entries = Object.entries(unitStatus);
+      document.getElementById('xray-count').textContent = `${entries.length} mapeadas`;
+
+      const container = document.getElementById('xray-badges');
+      if (entries.length === 0) {
+        container.innerHTML = `<div class="p-6 rounded-2xl bg-white/[0.02] border border-white/5 text-center text-xs text-slate-400">Responda às questões ao lado para gerar seu mapa cirúrgico de prioridades.</div>`;
+        return;
+      }
+
+      const groups = { critico: [], medio: [], dominado: [] };
+      entries.forEach(([u, st]) => groups[st].push(Number(u)));
+
+      const buildGroupHTML = (title, list, badgeCls) => {
+        if (list.length === 0) return '';
+        return `
+          <div class="space-y-2">
+            <p class="text-[11px] font-mono uppercase text-slate-400">${title} (${list.length})</p>
+            <div class="flex flex-wrap gap-2">
+              ${list.sort((a,b) => a - b).map(u => {
+                const uTitle = state.units[u]?.title ? ` • ${state.units[u].title.split('(')[0].trim()}` : '';
+                return `<button onclick="openUnitFromXRay(${u})" class="px-3 py-1.5 rounded-full text-xs font-mono font-medium border transition hover:scale-105 ${badgeCls}">Unit ${u}${uTitle}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      };
+
+      container.innerHTML =
+        buildGroupHTML('Crítico — Estudar Primeiro', groups.critico, 'bg-rose-500/15 text-rose-200 border-rose-500/30 hover:bg-rose-500/25') +
+        buildGroupHTML('Médio — Revisar Dúvida', groups.medio, 'bg-amber-500/15 text-amber-200 border-amber-500/30 hover:bg-amber-500/25') +
+        buildGroupHTML('Dominado', groups.dominado, 'bg-emerald-500/15 text-emerald-200 border-emerald-500/30 hover:bg-emerald-500/25');
+    }
+
+    async function openUnitFromXRay(unitNum) {
+      if (state.units[unitNum]) {
+        state.activeUnitId = unitNum;
+        switchStage(2);
+      } else {
+        switchStage(2);
+        document.getElementById('ai-unit-input').value = `Unit ${unitNum}`;
+        await loadAnyUnitWithAI();
+      }
+    }
+
+    async function generateDiagnosticWithAI() {
+      const btn = document.getElementById('btn-gen-diag');
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-spin inline-block">⏳</span> Gerando bloco com Gemini...`;
+
+      try {
+        const schema = {
+          type: "ARRAY",
+          items: {
+            type: "OBJECT",
+            properties: {
+              category: { type: "STRING" },
+              question: { type: "STRING" },
+              optionA: { type: "STRING" },
+              optionB: { type: "STRING" },
+              optionC: { type: "STRING" },
+              correct: { type: "STRING" },
+              units: { type: "ARRAY", items: { type: "INTEGER" } },
+              explanation: { type: "STRING" }
+            },
+            required: ["category", "question", "optionA", "optionB", "optionC", "correct", "units", "explanation"]
+          }
+        };
+
+        const prompt = `Crie 6 questões diagnósticas no estilo do Study Guide do livro 'English Grammar in Use (5th Edition - Raymond Murphy)' cobrindo áreas variadas entre as 145 unidades (ex: Conditionals Units 38-40, Passive Units 42-46, Reported Speech 47-48, Articles 69-78, Prepositions 121-136, Phrasal Verbs 137-145). Cada questão deve ter uma lacuna '___', 3 alternativas (optionA, optionB, optionC), 'correct' sendo 'A', 'B' ou 'C', o array 'units' com os números das unidades do Murphy e 'explanation' curta em português.`;
+
+        const data = await callGeminiJSON(prompt, schema);
+        const formatted = data.map((item, idx) => ({
+          id: 'ai_diag_' + Date.now() + '_' + idx,
+          category: item.category,
+          question: item.question,
+          options: { A: item.optionA, B: item.optionB, C: item.optionC },
+          correct: ['A', 'B', 'C'].includes(item.correct) ? item.correct : 'A',
+          units: item.units?.length ? item.units : [1],
+          explanation: item.explanation
+        }));
+
+        state.diagnosticQuestions = formatted;
+        state.diagIndex = 0;
+        saveState();
+        renderDiagnostic();
+        showToast('Novo bloco diagnóstico gerado com sucesso!', 'success');
+      } catch (err) {
+        showToast('Não foi possível gerar o bloco com a IA agora. Tente novamente.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg> Gerar Novo Bloco Diagnóstico (IA)`;
+      }
+    }
+
+    // =========================================================================
+    // 6. STAGE 2: LIÇÃO ATIVA (TEORIA + EXERCÍCIOS + IA SOB DEMANDA)
+    // =========================================================================
+    function populateUnitSelector() {
+      const select = document.getElementById('unit-selector');
+      select.innerHTML = '';
+      const sortedUnits = Object.values(state.units).sort((a, b) => a.number - b.number);
+      sortedUnits.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u.number;
+        const doneMark = state.completedUnits.includes(u.number) ? '✓ ' : '';
+        opt.textContent = `${doneMark}Unit ${u.number} — ${u.title}`;
+        if (u.number === Number(state.activeUnitId)) opt.selected = true;
+        select.appendChild(opt);
+      });
+
+      const datalist = document.getElementById('murphy-toc-list');
+      if (datalist.children.length === 0) {
+        MURPHY_TOC_SUGGESTIONS.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item;
+          datalist.appendChild(opt);
+        });
+      }
+    }
+
+    function selectUnit(unitNum) {
+      state.activeUnitId = Number(unitNum);
+      saveState();
+      renderLessonStage();
+    }
+
+    function renderLessonStage() {
+      populateUnitSelector();
+      const unit = state.units[state.activeUnitId] || Object.values(state.units)[0];
+      state.activeUnitId = unit.number;
+
+      document.getElementById('us-toggle-stage2').checked = state.usMode;
+      document.getElementById('lesson-unit-tag').textContent = `UNIT ${unit.number}`;
+      document.getElementById('lesson-title').textContent = unit.title;
+
+      // Complete Button
+      const isDone = state.completedUnits.includes(unit.number);
+      const doneBtn = document.getElementById('btn-mark-complete');
+      if (isDone) {
+        doneBtn.className = 'px-3 py-1.5 rounded-full text-xs font-semibold border border-emerald-400/40 bg-emerald-500/20 text-emerald-300 transition';
+        doneBtn.textContent = '✓ Dominada';
+      } else {
+        doneBtn.className = 'px-3 py-1.5 rounded-full text-xs font-medium border border-white/10 bg-white/5 text-slate-300 hover:bg-emerald-500/20 hover:text-emerald-300 hover:border-emerald-500/30 transition';
+        doneBtn.textContent = 'Marcar Dominada';
+      }
+
+      // Rules
+      document.getElementById('lesson-rules').innerHTML = unit.rules.map(r => `
+        <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5">${r}</div>
+      `).join('');
+
+      document.getElementById('lesson-noticing').innerHTML = unit.noticing;
+
+      // US/UK Box
+      const usBox = document.getElementById('lesson-us-box');
+      if (state.usMode) {
+        usBox.classList.remove('hidden');
+        document.getElementById('lesson-us-note').innerHTML = unit.usNote || 'Sem diferenças relevantes entre inglês americano e britânico nesta estrutura.';
+      } else {
+        usBox.classList.add('hidden');
+      }
+
+      // Exercises
+      const exList = document.getElementById('lesson-exercises-list');
+      exList.innerHTML = '';
+      unit.exercises.forEach((ex, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-white/[0.03] border border-white/8 space-y-3';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm text-slate-200 leading-relaxed"><span class="font-mono text-xs text-teal-400 mr-2">${idx + 1}.</span>${ex.prompt}</p>
+            <span id="ex-status-${idx}" class="text-sm font-bold shrink-0"></span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="ex-input-${idx}" type="text" placeholder="Sua resposta..." onkeydown="if(event.key==='Enter') checkLessonExercise(${idx})" class="flex-1 input-dark rounded-xl px-3.5 py-2 text-sm" />
+            <button onclick="checkLessonExercise(${idx})" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-teal-400 hover:text-slate-950 text-xs font-semibold text-white transition">Verificar</button>
+          </div>
+          <div id="ex-feedback-${idx}" class="hidden text-xs rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2"></div>
+        `;
+        exList.appendChild(card);
+      });
+    }
+
+    function normalizeAnswer(str) {
+      return (str || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[’']/g, "'");
+    }
+
+    function checkLessonExercise(idx) {
+      const unit = state.units[state.activeUnitId];
+      const ex = unit.exercises[idx];
+      const inputEl = document.getElementById(`ex-input-${idx}`);
+      const statusEl = document.getElementById(`ex-status-${idx}`);
+      const fbEl = document.getElementById(`ex-feedback-${idx}`);
+
+      const userVal = normalizeAnswer(inputEl.value);
+      if (!userVal) return;
+
+      const validAnswers = [ex.answer, ...(ex.accept || [])].map(normalizeAnswer);
+      const isCorrect = validAnswers.includes(userVal);
+
+      fbEl.classList.remove('hidden');
+      if (isCorrect) {
+        statusEl.innerHTML = '<span class="text-emerald-400">✓</span>';
+        inputEl.classList.remove('border-rose-500/60');
+        inputEl.classList.add('border-emerald-500/60');
+        fbEl.className = 'text-xs rounded-xl p-2.5 bg-emerald-500/10 border border-emerald-500/25 text-emerald-200 flex items-center justify-between gap-2';
+        fbEl.innerHTML = `<span>Excelente! Resposta exata: <strong>${ex.answer}</strong></span>`;
+      } else {
+        statusEl.innerHTML = '<span class="text-rose-400">✕</span>';
+        inputEl.classList.remove('border-emerald-500/60');
+        inputEl.classList.add('border-rose-500/60');
+        fbEl.className = 'text-xs rounded-xl p-2.5 bg-rose-500/10 border border-rose-500/25 text-rose-200 flex flex-wrap items-center justify-between gap-2';
+        fbEl.innerHTML = `
+          <span>Esperado: <strong class="text-white">${ex.answer}</strong></span>
+          <button onclick="sendLessonErrorToSRS(${idx})" class="px-3 py-1 rounded-full bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-rose-100 font-medium transition">
+            + Enviar erro para Anki/SRS
+          </button>
+        `;
+      }
+    }
+
+    function sendLessonErrorToSRS(idx) {
+      const unit = state.units[state.activeUnitId];
+      const ex = unit.exercises[idx];
+      const front = ex.cloze || ex.prompt.replace('___', `{{c1::${ex.answer}}}`);
+      addSRSCard(front, `Unit ${unit.number} (${unit.title}) • Resposta: ${ex.answer}`, unit.number, 'Exercício');
+    }
+
+    function toggleUnitComplete() {
+      const id = state.activeUnitId;
+      if (state.completedUnits.includes(id)) {
+        state.completedUnits = state.completedUnits.filter(u => u !== id);
+      } else {
+        state.completedUnits.push(id);
+        showToast(`Unit ${id} marcada como dominada!`, 'success');
+      }
+      saveState();
+      renderLessonStage();
+    }
+
+    function goToOutputLab() {
+      switchStage(3);
+    }
+
+    async function loadAnyUnitWithAI() {
+      const input = document.getElementById('ai-unit-input').value.trim();
+      if (!input) {
+        showToast('Digite o número ou tema de uma unidade (ex: Unit 38).', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('btn-load-ai-unit');
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-spin inline-block">⏳</span> Criando...`;
+
+      try {
+        const schema = {
+          type: "OBJECT",
+          properties: {
+            number: { type: "INTEGER" },
+            title: { type: "STRING" },
+            rules: { type: "ARRAY", items: { type: "STRING" } },
+            noticing: { type: "STRING" },
+            usNote: { type: "STRING" },
+            exercises: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  prompt: { type: "STRING" },
+                  answer: { type: "STRING" },
+                  cloze: { type: "STRING" }
+                },
+                required: ["prompt", "answer", "cloze"]
+              }
+            }
+          },
+          required: ["number", "title", "rules", "noticing", "usNote", "exercises"]
+        };
+
+        const prompt = `Gere uma lição enxuta e fiel ao livro 'English Grammar in Use (5th Edition - Raymond Murphy)' para: "${input}".
+- 'number': número inteiro da unidade no Murphy (1 a 145).
+- 'title': título em inglês da unidade.
+- 'rules': 3 regras curtas em português com exemplos em inglês (pode usar <strong> e <em>).
+- 'noticing': dica prática de Noticing Ativo em português destacando gatilhos.
+- 'usNote': diferença no inglês americano (Appendix 7) em português.
+- 'exercises': 5 exercícios práticos de completar lacuna ('___') com 'answer' exata e 'cloze' no formato Anki {{c1::resposta}}.`;
+
+        const newUnit = await callGeminiJSON(prompt, schema);
+        state.units[newUnit.number] = newUnit;
+        state.activeUnitId = newUnit.number;
+        saveState();
+        renderLessonStage();
+        document.getElementById('ai-unit-input').value = '';
+        showToast(`Unit ${newUnit.number} carregada com sucesso pela IA!`, 'success');
+      } catch (err) {
+        showToast('Erro ao carregar unidade via Gemini API. Tente novamente.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>✨</span> Carregar`;
+      }
+    }
+
+    async function generateInfiniteExercises() {
+      const unit = state.units[state.activeUnitId];
+      const btn = document.getElementById('btn-gen-exercises');
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-spin inline-block">⏳</span> Gerando +5...`;
+
+      try {
+        const schema = {
+          type: "ARRAY",
+          items: {
+            type: "OBJECT",
+            properties: {
+              prompt: { type: "STRING" },
+              answer: { type: "STRING" },
+              cloze: { type: "STRING" }
+            },
+            required: ["prompt", "answer", "cloze"]
+          }
+        };
+
+        const dialect = state.usMode ? 'Inglês Americano natural (US English)' : 'Inglês Britânico padrão (UK English)';
+        const prompt = `Crie 5 exercícios INÉDITOS de completar lacuna ('___') para treinar a Unit ${unit.number} (${unit.title}) do English Grammar in Use. Use ${dialect}. Cada item deve ter 'prompt' (com o verbo/dica entre parênteses se necessário), 'answer' exata e 'cloze' pronto para Anki usando {{c1::resposta}}.`;
+
+        const newExercises = await callGeminiJSON(prompt, schema);
+        unit.exercises = newExercises;
+        saveState();
+        renderLessonStage();
+        showToast('+5 exercícios inéditos gerados!', 'success');
+      } catch (err) {
+        showToast('Não foi possível gerar novos exercícios agora.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>✨</span> Gerar +5 exercícios inéditos (IA)`;
+      }
+    }
+
+    // =========================================================================
+    // 7. STAGE 3: LABORATÓRIO DE OUTPUT (IA + SHADOWING + GRAVAÇÃO)
+    // =========================================================================
+    function renderOutputStage() {
+      const unit = state.units[state.activeUnitId] || Object.values(state.units)[0];
+      document.getElementById('us-toggle-stage3').checked = state.usMode;
+      document.getElementById('output-unit-badge').textContent = `OUTPUT HYPOTHESIS • UNIT ${unit.number}`;
+      document.getElementById('output-prompt-desc').innerHTML = `Escreva 3 frases reais sobre a sua rotina aplicando <strong class="text-white">${unit.title}</strong>.`;
+      if (state.lastAnalysis) {
+        renderAnalysisResult(state.lastAnalysis);
+      }
+    }
+
+    async function analyzeOutputWithAI() {
+      const s1 = document.getElementById('output-s1').value.trim();
+      const s2 = document.getElementById('output-s2').value.trim();
+      const s3 = document.getElementById('output-s3').value.trim();
+      const sentences = [s1, s2, s3].filter(Boolean);
+
+      if (sentences.length === 0) {
+        showToast('Escreva pelo menos 1 frase em inglês antes de analisar.', 'warning');
+        return;
+      }
+
+      const unit = state.units[state.activeUnitId];
+      const btn = document.getElementById('btn-analyze-output');
+      btn.disabled = true;
+      document.getElementById('output-analysis-empty').classList.add('hidden');
+      document.getElementById('output-analysis-result').classList.add('hidden');
+      document.getElementById('output-analysis-loading').classList.remove('hidden');
+
+      try {
+        const schema = {
+          type: "OBJECT",
+          properties: {
+            score: { type: "STRING" },
+            summary: { type: "STRING" },
+            noticingCheck: { type: "STRING" },
+            items: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  original: { type: "STRING" },
+                  corrected: { type: "STRING" },
+                  naturalVersion: { type: "STRING" },
+                  feedback: { type: "STRING" },
+                  cloze: { type: "STRING" }
+                },
+                required: ["original", "corrected", "naturalVersion", "feedback", "cloze"]
+              }
+            }
+          },
+          required: ["score", "summary", "noticingCheck", "items"]
+        };
+
+        const dialect = state.usMode ? 'Inglês Americano nativo (US English)' : 'Inglês natural';
+        const prompt = `Você é um linguista especialista em SLA (Output Hypothesis e Noticing). O aluno brasileiro está praticando a Unit ${unit.number} (${unit.title}) do English Grammar in Use e escreveu estas frases:\n${sentences.map((s, i) => `${i+1}. ${s}`).join('\n')}\n\nAnalise cada frase em português:
+- 'score': nota (ex: "90%").
+- 'summary': resumo curto e encorajador da sintaxe.
+- 'noticingCheck': explique o detalhe gramatical mais importante que o aluno acertou ou deixou passar.
+- 'items': para cada frase, retorne 'original', 'corrected' (gramaticalmente correta), 'naturalVersion' (como um nativo de ${dialect} diria naturalmente), 'feedback' curto em português, e 'cloze' (frase natural com a estrutura-chave em {{c1::...}} para Anki).`;
+
+        const analysis = await callGeminiJSON(prompt, schema);
+        state.lastAnalysis = analysis;
+        saveState();
+        renderAnalysisResult(analysis);
+        showToast('Análise concluída! Agora pratique o Shadowing abaixo.', 'success');
+      } catch (err) {
+        document.getElementById('output-analysis-empty').classList.remove('hidden');
+        showToast('Erro ao analisar com a IA. Tente novamente em instantes.', 'error');
+      } finally {
+        btn.disabled = false;
+        document.getElementById('output-analysis-loading').classList.add('hidden');
+      }
+    }
+
+    function renderAnalysisResult(analysis) {
+      document.getElementById('output-analysis-empty').classList.add('hidden');
+      const scoreBadge = document.getElementById('analysis-score-badge');
+      scoreBadge.classList.remove('hidden');
+      scoreBadge.textContent = `Sintaxe: ${analysis.score}`;
+
+      const resEl = document.getElementById('output-analysis-result');
+      resEl.classList.remove('hidden');
+
+      resEl.innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-black/25 border border-violet-400/20 text-xs sm:text-sm text-slate-200 space-y-1.5">
+          <p><strong class="text-violet-300">Resumo:</strong> ${analysis.summary}</p>
+          <p><strong class="text-sky-300">Noticing Check:</strong> ${analysis.noticingCheck}</p>
+        </div>
+        <div class="space-y-3">
+          ${analysis.items.map((item, i) => `
+            <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-1.5 text-xs sm:text-sm">
+              <p class="text-slate-400 line-through">${i+1}. ${item.original}</p>
+              <p class="text-emerald-300 font-medium">✓ ${item.naturalVersion}</p>
+              <p class="text-slate-300 text-xs">${item.feedback}</p>
+            </div>
+          `).join('')}
+        </div>
+        <button onclick="saveAnalysisToSRS()" class="w-full py-2.5 rounded-full bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/40 text-teal-200 text-xs sm:text-sm font-semibold transition">
+          + Salvar frases corrigidas no SRS / Anki
+        </button>
+      `;
+    }
+
+    function saveAnalysisToSRS() {
+      if (!state.lastAnalysis?.items) return;
+      const unit = state.units[state.activeUnitId];
+      let added = 0;
+      state.lastAnalysis.items.forEach(item => {
+        const exists = state.srsCards.some(c => c.front === item.cloze);
+        if (!exists) {
+          state.srsCards.unshift({
+            id: 'card_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            front: item.cloze,
+            back: `Output Lab (Unit ${unit.number}) • ${item.feedback}`,
+            unit: unit.number,
+            source: 'Output Lab',
+            createdAt: new Date().toISOString()
+          });
+          added++;
+        }
+      });
+      saveState();
+      showToast(`${added} frase(s) autoral(is) salva(s) na fila do Anki!`, 'success');
+    }
+
+    // Shadowing Web Speech API
+    function setSpeechSpeed(speed) {
+      state.speechSpeed = speed;
+      document.getElementById('speed-085').className = speed === 0.85
+        ? 'px-2.5 py-1 rounded-full text-[11px] font-mono bg-teal-500/20 text-teal-300 transition'
+        : 'px-2.5 py-1 rounded-full text-[11px] font-mono text-slate-300 hover:text-white transition';
+      document.getElementById('speed-100').className = speed === 1.0
+        ? 'px-2.5 py-1 rounded-full text-[11px] font-mono bg-teal-500/20 text-teal-300 transition'
+        : 'px-2.5 py-1 rounded-full text-[11px] font-mono text-slate-300 hover:text-white transition';
+    }
+
+    let isSpeaking = false;
+    function playShadowingAudio() {
+      if (!('speechSynthesis' in window)) {
+        showToast('Seu navegador não suporta síntese de voz.', 'error');
+        return;
+      }
+
+      if (isSpeaking) {
+        window.speechSynthesis.cancel();
+        stopWaveformUI();
+        return;
+      }
+
+      let textToRead = '';
+      if (state.lastAnalysis?.items?.length) {
+        textToRead = state.lastAnalysis.items.map(i => i.naturalVersion).join('. ... ');
+      } else {
+        const s1 = document.getElementById('output-s1').value.trim();
+        const s2 = document.getElementById('output-s2').value.trim();
+        const s3 = document.getElementById('output-s3').value.trim();
+        textToRead = [s1, s2, s3].filter(Boolean).join('. ... ');
+      }
+
+      if (!textToRead) {
+        showToast('Escreva ou analise frases primeiro para praticar Shadowing.', 'warning');
+        return;
+      }
+
+      const utter = new SpeechSynthesisUtterance(textToRead);
+      utter.lang = state.usMode ? 'en-US' : 'en-GB';
+      utter.rate = state.speechSpeed;
+
+      const voices = window.speechSynthesis.getVoices();
+      const preferred = voices.find(v => v.lang === (state.usMode ? 'en-US' : 'en-GB') && v.name.includes('Google')) ||
+                        voices.find(v => v.lang.startsWith(state.usMode ? 'en-US' : 'en-GB'));
+      if (preferred) utter.voice = preferred;
+
+      utter.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('shadowing-waveform').classList.add('waveform-active');
+        document.getElementById('icon-play').classList.add('hidden');
+        document.getElementById('icon-stop').classList.remove('hidden');
+      };
+      utter.onend = stopWaveformUI;
+      utter.onerror = stopWaveformUI;
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopWaveformUI() {
+      isSpeaking = false;
+      document.getElementById('shadowing-waveform').classList.remove('waveform-active');
+      document.getElementById('icon-play').classList.remove('hidden');
+      document.getElementById('icon-stop').classList.add('hidden');
+    }
+
+    // Optional Browser Audio Recording (MediaRecorder)
+    let mediaRecorder = null;
+    let audioChunks = [];
+    async function toggleVoiceRecording() {
+      const label = document.getElementById('rec-label');
+      const dot = document.getElementById('rec-dot');
+
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        label.textContent = 'Gravar';
+        dot.classList.remove('animate-ping');
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: 'audio/webm' });
+          const url = URL.createObjectURL(blob);
+          const audioEl = document.getElementById('user-audio-playback');
+          audioEl.src = url;
+          document.getElementById('user-recording-container').classList.remove('hidden');
+          stream.getTracks().forEach(t => t.stop());
+          showToast('Gravação pronta! Ouça abaixo para comparar.', 'success');
+        };
+        mediaRecorder.start();
+        label.textContent = 'Parar';
+        dot.classList.add('animate-ping');
+      } catch (err) {
+        showToast('Permissão de microfone negada ou indisponível.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 8. STAGE 4: REVISÃO & SRS (ANKI .CSV EXPORT)
+    // =========================================================================
+    function renderReviewStage() {
+      // Stats
+      const totalUnits = Object.keys(state.units).length;
+      const mastered = state.completedUnits.length;
+      document.getElementById('stat-srs-count').textContent = state.srsCards.length;
+      document.getElementById('stat-units-mastered').textContent = `${mastered} / ${totalUnits}`;
+
+      // Calculate retention estimate
+      const diagVals = Object.values(state.diagAnswers);
+      let retention = 0;
+      if (diagVals.length > 0) {
+        const confidentRight = diagVals.filter(a => a.isCorrect && !a.guessed).length;
+        retention = Math.round((confidentRight / diagVals.length) * 100);
+      } else if (mastered > 0) {
+        retention = Math.min(100, Math.round((mastered / totalUnits) * 100));
+      }
+
+      document.getElementById('stat-retention-text').textContent = `${retention}%`;
+      document.getElementById('retention-gauge-label').textContent = `${retention}%`;
+      const circumference = 163.36;
+      const offset = circumference - (retention / 100) * circumference;
+      document.getElementById('retention-gauge-circle').style.strokeDashoffset = offset;
+
+      // Render Mixed Quiz
+      const mixedEl = document.getElementById('mixed-quiz-list');
+      mixedEl.innerHTML = '';
+      state.mixedQuiz.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'p-4 rounded-2xl bg-white/[0.03] border border-white/8 space-y-2.5';
+        div.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300">Unit ${item.unit}</span>
+            <span class="text-[11px] text-slate-400">${item.hint || ''}</span>
+          </div>
+          <p class="text-sm text-slate-200">${item.prompt}</p>
+          <div class="flex gap-2">
+            <input id="mixed-in-${idx}" type="text" placeholder="Resposta..." onkeydown="if(event.key==='Enter') checkMixedItem(${idx})" class="flex-1 input-dark rounded-xl px-3 py-2 text-xs sm:text-sm" />
+            <button onclick="checkMixedItem(${idx})" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-teal-400 hover:text-slate-950 text-xs font-semibold transition">OK</button>
+          </div>
+          <p id="mixed-fb-${idx}" class="hidden text-xs"></p>
+        `;
+        mixedEl.appendChild(div);
+      });
+
+      // Render SRS Cards
+      const srsEl = document.getElementById('srs-cards-list');
+      if (state.srsCards.length === 0) {
+        srsEl.innerHTML = `
+          <div class="p-8 rounded-2xl bg-white/[0.02] border border-white/5 text-center space-y-2">
+            <p class="text-sm text-slate-300">Sua fila de flashcards está vazia.</p>
+            <p class="text-xs text-slate-400">Erros do Diagnóstico, itens marcados como "Acertei no chute" e frases do Output Lab aparecerão aqui automaticamente.</p>
+          </div>
+        `;
+      } else {
+        srsEl.innerHTML = state.srsCards.map(card => `
+          <div onclick="this.querySelector('.card-back').classList.toggle('hidden')" class="p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 cursor-pointer transition space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-300">Unit ${card.unit} • ${card.source}</span>
+              <button onclick="event.stopPropagation(); deleteSRSCard('${card.id}')" class="text-xs text-slate-500 hover:text-rose-400 transition" title="Remover">✕</button>
+            </div>
+            <p class="font-mono text-xs sm:text-sm text-white leading-relaxed">${card.front}</p>
+            <div class="card-back hidden pt-2 border-t border-white/10 text-xs text-slate-300">
+              ${card.back}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function checkMixedItem(idx) {
+      const item = state.mixedQuiz[idx];
+      const val = normalizeAnswer(document.getElementById(`mixed-in-${idx}`).value);
+      const fb = document.getElementById(`mixed-fb-${idx}`);
+      if (!val) return;
+      fb.classList.remove('hidden');
+      if (val === normalizeAnswer(item.answer)) {
+        fb.className = 'text-xs text-emerald-400 font-medium';
+        fb.textContent = `✓ Correto! (${item.answer})`;
+      } else {
+        fb.className = 'text-xs text-rose-400 font-medium';
+        fb.textContent = `✕ Esperado: ${item.answer}`;
+      }
+    }
+
+    function deleteSRSCard(id) {
+      state.srsCards = state.srsCards.filter(c => c.id !== id);
+      saveState();
+      renderReviewStage();
+    }
+
+    async function generateMixedQuizWithAI() {
+      const btn = document.getElementById('btn-gen-mixed');
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-spin inline-block">⏳</span> Gerando...`;
+
+      try {
+        const schema = {
+          type: "ARRAY",
+          items: {
+            type: "OBJECT",
+            properties: {
+              prompt: { type: "STRING" },
+              answer: { type: "STRING" },
+              unit: { type: "INTEGER" },
+              hint: { type: "STRING" }
+            },
+            required: ["prompt", "answer", "unit", "hint"]
+          }
+        };
+
+        const weakUnits = Object.keys(state.units).slice(0, 6).join(', ');
+        const prompt = `Crie 4 exercícios mistos no estilo 'Additional Exercises' do English Grammar in Use (5th Ed.) misturando as unidades: ${weakUnits}. Cada item deve ter uma lacuna '___' em 'prompt', 'answer' exata, número da 'unit' e 'hint' curta em português.`;
+
+        const data = await callGeminiJSON(prompt, schema);
+        state.mixedQuiz = data;
+        saveState();
+        renderReviewStage();
+        showToast('Novo Quiz Misto gerado com sucesso!', 'success');
+      } catch (err) {
+        showToast('Erro ao gerar quiz misto com a IA.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>✨</span> Gerar Quiz Misto com IA`;
+      }
+    }
+
+    function exportAnkiCSV() {
+      if (state.srsCards.length === 0) {
+        showToast('Adicione pelo menos 1 flashcard antes de exportar.', 'warning');
+        return;
+      }
+      // UTF-8 BOM + CSV format ready for Anki Cloze import (Text, Extra, Tags)
+      const escapeCSV = (str) => `"${String(str || '').replace(/"/g, '""')}"`;
+      const rows = state.srsCards.map(c => [
+        escapeCSV(c.front),
+        escapeCSV(c.back),
+        escapeCSV(`Murphy_Unit_${c.unit} ${c.source.replace(/\s+/g, '_')}`)
+      ].join(','));
+
+      const csvContent = '\uFEFF' + rows.join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `murphy_flow_anki_${new Date().toISOString().slice(0,10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Arquivo .CSV exportado! Importe no Anki como tipo "Cloze".', 'success');
+    }
+
+    // =========================================================================
+    // 9. SETTINGS MODAL & JSON BACKUP
+    // =========================================================================
+    let resetConfirmArmed = false;
+
+    function openSettingsModal() {
+      document.getElementById('custom-api-key-input').value = state.customApiKey || '';
+      resetConfirmArmed = false;
+      document.getElementById('btn-reset-confirm').textContent = 'Limpar todo o progresso';
+      const modal = document.getElementById('settings-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveSettings() {
+      state.customApiKey = document.getElementById('custom-api-key-input').value.trim();
+      saveState();
+      closeSettingsModal();
+      showToast('Configurações salvas!', 'success');
+    }
+
+    function handleResetClick() {
+      const btn = document.getElementById('btn-reset-confirm');
+      if (!resetConfirmArmed) {
+        resetConfirmArmed = true;
+        btn.textContent = 'Clique novamente para confirmar';
+        return;
+      }
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    function exportProgressJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `murphy_flow_backup_${new Date().toISOString().slice(0,10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON baixado!', 'success');
+    }
+
+    function importProgressJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          state = { ...state, ...imported, units: { ...DEFAULT_UNITS, ...(imported.units || {}) } };
+          saveState();
+          switchStage(state.currentStage || 1);
+          closeSettingsModal();
+          showToast('Progresso e unidades importados com sucesso!', 'success');
+        } catch (err) {
+          showToast('Arquivo JSON inválido.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateGlobalBadges();
+      switchStage(state.currentStage || 1);
+    });
+  </script>
+</body>
+</html>
